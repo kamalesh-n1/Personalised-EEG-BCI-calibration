@@ -1,0 +1,11 @@
+Model,Model_Type,Pearson_r,Pearson_p,R2,MAE,RMSE
+"Spectral (Set C, 643D)",RF,0.4394,0.0,0.1895,0.1018,0.1279
+Conn: Node Strength (128D),RF,0.2638,0.0181,0.0637,0.1118,0.1374
+Conn: Strength + Clust (256D),RF,0.2343,0.0365,0.047,0.1122,0.1387
+Combined: Spectral + Node Strength (771D),RF,0.4611,0.0,0.2113,0.1012,0.1261
+Combined: Spectral + Strength + Clust (899D),RF,0.4399,0.0,0.1929,0.1018,0.1276
+"Spectral (Set C, 643D)",RIDGE,0.4489,0.0,0.2012,0.1007,0.1269
+Conn: Node Strength (128D),RIDGE,0.339,0.0021,0.1126,0.1065,0.1338
+Conn: Strength + Clust (256D),RIDGE,0.3218,0.0036,0.1019,0.1073,0.1346
+Combined: Spectral + Node Strength (771D),RIDGE,0.4886,0.0,0.2384,0.0965,0.124
+Combined: Spectral + Strength + Clust (899D),RIDGE,0.4876,0.0,0.2373,0.0965,0.124
