@@ -19,6 +19,7 @@ Install the PyTorch wheel matching your hardware (CPU-only or CUDA) **before** `
   pip install torch==2.13.0 --index-url https://download.pytorch.org/whl/cpu
   pip install torch-geometric==2.8.0
   ```
+  *(Windows note: import `torch` before `numpy`/`scipy`/`xgboost` in scripts, as `c10.dll` must initialize before NumPy/SciPy OpenMP libraries on Windows.)*
 - **CUDA 12.x (Linux / Windows GPU):**
   Follow the official selector at https://pytorch.org/get-started/locally/ for `torch==2.13.0`, then install `torch-geometric==2.8.0`.
 - **macOS (Apple Silicon / CPU):**

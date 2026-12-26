@@ -11,6 +11,7 @@ FILES = [
     "CITATION.cff",
     "README.md",
     "INSTALL_AND_REPRODUCIBILITY.md",
+    "FINAL_RELEASE_METADATA.md",
     "CLAUDE_HANDOFF_README.md",
     "access_revised.tex",
     "tests/test_ieee_audit_reproducibility.py",
@@ -59,7 +60,7 @@ def should_skip(rel_str: str) -> bool:
     parts = Path(rel_str).parts
     return "__pycache__" in parts or rel_str.endswith(".pyc") or rel_str.endswith(".pyo")
 
-out_zip = Path(r"C:\Users\Admin\OneDrive\Desktop\results_cni\CLAUDE_FINAL_MANUSCRIPT_HANDOFF_V3.zip")
+out_zip = Path(r"C:\Users\Admin\OneDrive\Desktop\results_cni\CLAUDE_FINAL_MANUSCRIPT_HANDOFF_V4.zip")
 out_zip.parent.mkdir(parents=True, exist_ok=True)
 
 seen = set()

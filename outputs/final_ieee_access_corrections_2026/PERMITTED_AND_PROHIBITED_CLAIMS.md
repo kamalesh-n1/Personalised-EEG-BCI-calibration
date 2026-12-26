@@ -1,9 +1,9 @@
 # PERMITTED, QUALIFIED, AND PROHIBITED MANUSCRIPT CLAIMS
 
 ## Provenance (Auto-Generated — Do Not Edit Manually)
-- **Script:** `scripts/generate_permitted_claims.py` (v2.0.0)
-- **Generated (UTC):** `2026-12-26T02:24:22.119671+00:00`
-- **Source Commit:** `eada8e9290aa296bc5af0f3d41e25f6f998ceb69`
+- **Script:** `scripts/generate_permitted_claims.py` (v2.1.0)
+- **Generated (UTC):** `2026-12-26T02:43:25.839140+00:00`
+- **Source Commit:** `2ffdbbec37898187228f274cfe7422e4c9d9f866` (resolved via `manifest:FINAL_EXPERIMENT_MANIFEST.yaml`)
 - **Authoritative Input CSVs & SHA256 Hashes:**
   - `FINAL_MODEL_METRICS.csv`: `819312ad005b80d65b276a945daa07092b5324bda541dcfb846a105b1c99b5b5`
   - `FINAL_MODEL_BOOTSTRAP_CI.csv`: `3c16063399ad7ef79c7c04b38a892206c0cf3125e397a0f9e9c13c4159bd7c5b`

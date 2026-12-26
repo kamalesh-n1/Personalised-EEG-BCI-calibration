@@ -1,0 +1,45 @@
+﻿=== IMPORT VERIFICATION ===
+ALL 12 IMPORTS OK
+  numpy==2.0.2
+  pandas==2.2.2
+  scipy==1.17.1
+  sklearn==1.4.2
+  mne==1.12.1
+  xgboost==3.2.0
+  matplotlib==3.11.0
+  seaborn==0.13.2
+  yaml==6.0.2
+  pytest==9.1.1
+  torch==2.13.0+cpu
+  torch_geometric==2.8.0
+=== CLAIMS GENERATION ===
+Generated C:\Users\Admin\AppData\Local\Temp\clean_v4_verify\outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md (commit=2ffdbbec37898187228f274cfe7422e4c9d9f866, source=manifest:FINAL_EXPERIMENT_MANIFEST.yaml)
+=== FIGURE REGENERATION ===
+Regenerated all 9 corrected figures in C:\Users\Admin\AppData\Local\Temp\clean_v4_verify\outputs\final_ieee_access_corrections_2026\figures
+=== PYTEST REPRODUCIBILITY SUITE ===
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Temp\fresh_v4_venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Admin\AppData\Local\Temp\clean_v4_verify
+plugins: platformdirs-4.16.0
+collecting ... collected 17 items
+
+tests/test_ieee_audit_reproducibility.py::test_01_primary_109_subjects PASSED [  5%]
+tests/test_ieee_audit_reproducibility.py::test_02_abs300_107_subjects PASSED [ 11%]
+tests/test_ieee_audit_reproducibility.py::test_03_no_duplicate_predictions PASSED [ 17%]
+tests/test_ieee_audit_reproducibility.py::test_04_no_missing_or_inf_predictions PASSED [ 23%]
+tests/test_ieee_audit_reproducibility.py::test_05_feature_dimensions PASSED [ 29%]
+tests/test_ieee_audit_reproducibility.py::test_06_target_identity_across_ledgers PASSED [ 35%]
+tests/test_ieee_audit_reproducibility.py::test_07_subject_ordering PASSED [ 41%]
+tests/test_ieee_audit_reproducibility.py::test_08_09_10_loso_folds_and_no_leakage PASSED [ 47%]
+tests/test_ieee_audit_reproducibility.py::test_11_configs_valid PASSED   [ 52%]
+tests/test_ieee_audit_reproducibility.py::test_12_reproduce_ridge_s001 PASSED [ 58%]
+tests/test_ieee_audit_reproducibility.py::test_13_gcn_5seed_summary PASSED [ 64%]
+tests/test_ieee_audit_reproducibility.py::test_14_15_bootstrap_and_paired_match PASSED [ 70%]
+tests/test_ieee_audit_reproducibility.py::test_16_permutation_formula_and_nonzero_p PASSED [ 76%]
+tests/test_ieee_audit_reproducibility.py::test_17_quartile_accuracy_and_ordering PASSED [ 82%]
+tests/test_ieee_audit_reproducibility.py::test_18_all_9_corrected_figures_exist PASSED [ 88%]
+tests/test_ieee_audit_reproducibility.py::test_19_claims_provenance_hashes PASSED [ 94%]
+tests/test_ieee_audit_reproducibility.py::test_20_mean_baseline_na_correlations PASSED [100%]
+
+============================= 17 passed in 2.43s ==============================

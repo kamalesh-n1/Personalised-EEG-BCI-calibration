@@ -6,13 +6,16 @@ verified CSV files in outputs/final_ieee_access_corrections_2026/.
 
 from __future__ import annotations
 
+import argparse
 import hashlib
+import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 import pandas as pd
+import yaml
 
-SCRIPT_VERSION = "2.0.0"
+SCRIPT_VERSION = "2.1.0"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CORR_DIR = REPO_ROOT / "outputs" / "final_ieee_access_corrections_2026"
 
@@ -37,20 +40,52 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def get_git_commit() -> str:
-    try:
-        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True).strip()
-    except Exception:
-        return "UNKNOWN"
+def resolve_source_commit(cli_commit: str | None) -> tuple[str, str]:
+    """Resolve source commit cleanly without emitting git fatal errors in non-git archives."""
+    if cli_commit:
+        return cli_commit.strip(), "cli_argument"
+
+    env_commit = os.environ.get("SOURCE_COMMIT", "").strip()
+    if env_commit:
+        return env_commit, "env:SOURCE_COMMIT"
+
+    manifest_path = CORR_DIR / "FINAL_EXPERIMENT_MANIFEST.yaml"
+    if manifest_path.exists():
+        manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}
+        m_sha = str(manifest.get("source_commit_sha", "")).strip()
+        if m_sha and len(m_sha) >= 7:
+            return m_sha, f"manifest:{manifest_path.name}"
+
+    if (REPO_ROOT / ".git").exists():
+        try:
+            sha = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"],
+                cwd=REPO_ROOT,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+            if sha:
+                return sha, "git_rev_parse_HEAD"
+        except Exception:
+            pass
+
+    raise RuntimeError(
+        "UNRESOLVED_METADATA: No source commit available. Provide --source-commit, "
+        "set SOURCE_COMMIT, or ensure source_commit_sha is set in FINAL_EXPERIMENT_MANIFEST.yaml."
+    )
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate PERMITTED_AND_PROHIBITED_CLAIMS.md from authoritative CSVs.")
+    parser.add_argument("--source-commit", default=None, help="Explicit 40-char source commit SHA.")
+    args = parser.parse_args()
+
+    commit_sha, commit_src = resolve_source_commit(args.source_commit)
+
     dfs = {fn: pd.read_csv(CORR_DIR / fn, keep_default_na=True) for fn in INPUT_FILES}
     hashes = {fn: sha256_file(CORR_DIR / fn) for fn in INPUT_FILES}
-    commit_sha = get_git_commit()
     ts = datetime.now(timezone.utc).isoformat()
 
-    m_df = dfs["FINAL_MODEL_METRICS.csv"].set_index("Model_Key")
     ci_df = dfs["FINAL_MODEL_BOOTSTRAP_CI.csv"].set_index("Model_Key")
     p_df = dfs["FINAL_PAIRED_COMPARISONS.csv"]
     s_df = dfs["FINAL_SEED_STABILITY.csv"]
@@ -71,7 +106,6 @@ def main() -> None:
     seed_mean = s_df[s_df["Seed"] == "Mean +/- SD"].iloc[0]
     seed_42 = s_df[s_df["Seed"] == "42"].iloc[0]
 
-    # Check paired comparisons excluding zero
     non_mean_pairs = p_df[p_df["Model_B"] != "Mean Baseline (LOSO)"]
     n_non_mean_excl_r2 = int(non_mean_pairs["dR2_excludes_zero"].sum())
     n_non_mean_excl_mae = int(non_mean_pairs["dMAE_excludes_zero"].sum())
@@ -85,7 +119,7 @@ def main() -> None:
         "## Provenance (Auto-Generated — Do Not Edit Manually)",
         f"- **Script:** `scripts/generate_permitted_claims.py` (v{SCRIPT_VERSION})",
         f"- **Generated (UTC):** `{ts}`",
-        f"- **Source Commit:** `{commit_sha}`",
+        f"- **Source Commit:** `{commit_sha}` (resolved via `{commit_src}`)",
         "- **Authoritative Input CSVs & SHA256 Hashes:**",
     ]
     for fn in INPUT_FILES:
@@ -163,7 +197,7 @@ def main() -> None:
 
     out_path = CORR_DIR / "PERMITTED_AND_PROHIBITED_CLAIMS.md"
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Generated {out_path}")
+    print(f"Generated {out_path} (commit={commit_sha}, source={commit_src})")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,9 @@
-manifest_version: "3.0.0"
+manifest_version: "4.0.0"
 experiment_id: "ieee_access_final_corrections_2026"
 source_branch: "audit/ieee-access-final-corrections"
-git_tag: "ieee-access-final-audit-v1.0.0"
+source_commit_sha: "2ffdbbec37898187228f274cfe7422e4c9d9f866"
+git_tag: "ieee-access-final-audit-v1.0.2"
+prior_results_tag: "ieee-access-final-audit-v1.0.1"
 repository_url: "https://github.com/kamalesh-n1/Personalised-EEG-BCI-calibration"
 zenodo_doi: "UNRESOLVED_REQUIRES_AUTHOR_MINTING"
 
