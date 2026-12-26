@@ -1,0 +1,26 @@
+{
+  "N80_development": {
+    "n_subjects_with_both_tasks": 0,
+    "sb_t2_mean": NaN,
+    "sb_t4_mean": NaN,
+    "sb_comp_mean": NaN,
+    "sb_comp_ci95": [
+      NaN,
+      NaN
+    ],
+    "cross_task_r": 0.5172065669027905,
+    "cross_task_p": 9.004935342511904e-07
+  },
+  "N109_full": {
+    "n_subjects_with_both_tasks": 0,
+    "sb_t2_mean": NaN,
+    "sb_t4_mean": NaN,
+    "sb_comp_mean": NaN,
+    "sb_comp_ci95": [
+      NaN,
+      NaN
+    ],
+    "cross_task_r": 0.5356280531670958,
+    "cross_task_p": 1.95704079899683e-09
+  }
+}
