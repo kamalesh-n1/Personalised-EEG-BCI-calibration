@@ -1,0 +1,31 @@
+﻿CLEAN_DIR_ROOT=C:\Users\Admin\AppData\Local\Temp\clean_v3_verify
+PYCACHE_COUNT=0
+python.exe : fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
+At line:16 char:1
++ & $pyExe scripts\generate_permitted_claims.py 2>&1 | Out-File $logPat ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: ambiguou...e working tree.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+Generated C:\Users\Admin\AppData\Local\Temp\clean_v3_verify\outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md
+Regenerated all 9 corrected figures in C:\Users\Admin\AppData\Local\Temp\clean_v3_verify\outputs\final_ieee_access_corrections_2026\figures
+PASS: test_01_primary_109_subjects
+PASS: test_02_abs300_107_subjects
+PASS: test_03_no_duplicate_predictions
+PASS: test_04_no_missing_or_inf_predictions
+PASS: test_05_feature_dimensions
+PASS: test_06_target_identity_across_ledgers
+PASS: test_07_subject_ordering
+PASS: test_08_09_10_loso_folds_and_no_leakage
+PASS: test_11_configs_valid
+PASS: test_12_reproduce_ridge_s001
+PASS: test_13_gcn_5seed_summary
+PASS: test_14_15_bootstrap_and_paired_match
+PASS: test_16_permutation_formula_and_nonzero_p
+PASS: test_17_quartile_accuracy_and_ordering
+PASS: test_18_all_9_corrected_figures_exist
+PASS: test_19_claims_provenance_hashes
+PASS: test_20_mean_baseline_na_correlations
+CLEAN_DIR_TOTAL: 17/17 PASSED, 0 FAILED

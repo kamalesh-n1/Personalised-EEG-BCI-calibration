@@ -1,6 +1,23 @@
-numpy==2.4.6
-pandas==3.0.3
+# Core scientific & tabular ML runtime (verified in Python 3.11)
+numpy==2.0.2
+pandas==2.2.2
+scipy==1.17.1
+scikit-learn==1.4.2
 mne==1.12.1
+PyYAML==6.0.2
+joblib==1.5.3
 openpyxl==3.1.5
-PyYAML==6.0
-scikit-learn==1.7.2
+xgboost==3.2.0
+
+# Visualization & figure regeneration
+matplotlib==3.11.0
+seaborn==0.13.2
+
+# Graph Neural Network (GCN/GAT) runtime
+# Note: On Windows/Linux/macOS, install PyTorch for your CPU or CUDA wheel first
+# (see INSTALL_AND_REPRODUCIBILITY.md for platform-specific instructions).
+torch==2.13.0
+torch-geometric==2.8.0
+
+# Reproducibility & verification test suite
+pytest==9.1.1
