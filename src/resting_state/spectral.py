@@ -123,8 +123,8 @@ def extract_band_powers(
         }
 
     # Total power across the full 1-40 Hz range
-    # Use trapezoid (or trapz fallback) for numerical integration
-    integrate_func = getattr(np, "trapezoid", np.trapz)
+    # Use trapezoid (or trapz fallback) for numerical integration; avoid eager np.trapz lookup on NumPy 2.4+
+    integrate_func = getattr(np, "trapezoid", None) or np.trapz
     total_power = integrate_func(psd, x=freqs, axis=1)
 
     abs_powers: dict[str, np.ndarray] = {}
