@@ -1,11 +1,11 @@
 # Personalised EEG BCI Calibration via Resting-State Connectivity Prediction
 
 **Initial Analysis Branch:** `main` (synchronized 1:1 with `revision-ieee-access`)  
-**Revision Reruns Branch:** `audit/ieee-access-reruns-2026` (commit `dbbbfda`)  
+**Revision Reruns Branch:** `audit/ieee-access-reruns-2026` (commit `9bad346`)  
 **Dataset:** PhysioNet EEG Motor Movement/Imagery Database (EEGMMIDB, *N* = 109 subjects, 64 channels)  
 **Evaluation Protocol:** Strict Subject-Independent Leave-One-Subject-Out (LOSO) Cross-Validation
 
-> **Note:** Results in the IEEE Access manuscript that come from the revision reruns are on branch `audit/ieee-access-reruns-2026` (commit `dbbbfda`). `main` holds the initial analysis.
+> **Note:** Results in the IEEE Access manuscript that come from the revision reruns are on branch `audit/ieee-access-reruns-2026` (commit `9bad346`). `main` holds the initial analysis.
 
 ---
 
@@ -25,6 +25,6 @@
 
 ## Reproducibility & Branch Policy
 
-- **`main`** holds the initial analysis code, configurations, frozen ledgers, sensitivity checks, and historical/negative experiment records. Results in the IEEE Access manuscript that come from the revision reruns are on branch **`audit/ieee-access-reruns-2026`** (commit `dbbbfda`).
+- **`main`** holds the initial analysis code, configurations, frozen ledgers, sensitivity checks, and historical/negative experiment records. Results in the IEEE Access manuscript that come from the revision reruns are on branch **`audit/ieee-access-reruns-2026`** (commit `9bad346`).
 - Earlier development branches are preserved as read-only Git tags (`archive/v1-june-prototype`, `archive/v1-preprocessing-roadmap`, `archive/v2-gcn-calibration`) so no prior experiment or prototype is lost.
 - Note on legacy vs. widened-grid Ridge: `pred_ridge_spectral` in `LOSO_OOF_predictions.csv` ($R^2 = -0.0027$) reflects an earlier fixed-$\alpha=100.0$ run, whereas nested 5-fold CV on the widened grid (`ridge_svr_widened_grid_loso.csv`, $\alpha \in [10^{-3}, 10^5]$) selects $\alpha \in \{1000, 10000\}$ ($R^2 = +0.1899$). Both are preserved for full transparency.
