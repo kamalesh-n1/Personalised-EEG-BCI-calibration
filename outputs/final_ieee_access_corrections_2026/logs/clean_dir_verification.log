@@ -1,4 +1,4 @@
-﻿CLEAN_DIR_ROOT=C:\Users\Admin\AppData\Local\Temp\clean_v3_verify
+﻿CLEAN_DIR_ROOT=./
 PYCACHE_COUNT=0
 python.exe : fatal: ambiguous argument 'HEAD': unknown revision or path not in the working tree.
 At line:16 char:1
@@ -9,8 +9,8 @@ At line:16 char:1
  
 Use '--' to separate paths from revisions, like this:
 'git <command> [<revision>...] -- [<file>...]'
-Generated C:\Users\Admin\AppData\Local\Temp\clean_v3_verify\outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md
-Regenerated all 9 corrected figures in C:\Users\Admin\AppData\Local\Temp\clean_v3_verify\outputs\final_ieee_access_corrections_2026\figures
+Generated ./outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md
+Regenerated all 9 corrected figures in ./outputs\final_ieee_access_corrections_2026\figures
 PASS: test_01_primary_109_subjects
 PASS: test_02_abs300_107_subjects
 PASS: test_03_no_duplicate_predictions

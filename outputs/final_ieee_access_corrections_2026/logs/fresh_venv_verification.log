@@ -13,14 +13,14 @@ ALL 12 IMPORTS OK
   torch==2.13.0+cpu
   torch_geometric==2.8.0
 === CLAIMS GENERATION ===
-Generated C:\Users\Admin\AppData\Local\Temp\clean_v4_verify\outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md (commit=2ffdbbec37898187228f274cfe7422e4c9d9f866, source=manifest:FINAL_EXPERIMENT_MANIFEST.yaml)
+Generated ./outputs\final_ieee_access_corrections_2026\PERMITTED_AND_PROHIBITED_CLAIMS.md (commit=2ffdbbec37898187228f274cfe7422e4c9d9f866, source=manifest:FINAL_EXPERIMENT_MANIFEST.yaml)
 === FIGURE REGENERATION ===
-Regenerated all 9 corrected figures in C:\Users\Admin\AppData\Local\Temp\clean_v4_verify\outputs\final_ieee_access_corrections_2026\figures
+Regenerated all 9 corrected figures in ./outputs\final_ieee_access_corrections_2026\figures
 === PYTEST REPRODUCIBILITY SUITE ===
 ============================= test session starts =============================
-platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Temp\fresh_v4_venv\Scripts\python.exe
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0 -- .venv/Scripts\python.exe
 cachedir: .pytest_cache
-rootdir: C:\Users\Admin\AppData\Local\Temp\clean_v4_verify
+rootdir: ./
 plugins: platformdirs-4.16.0
 collecting ... collected 17 items
 
