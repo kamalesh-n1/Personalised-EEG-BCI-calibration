@@ -46,8 +46,12 @@ pytest tests/ -q
 ### B. Retrain All Revision Models & Regenerate Stats/Figures (No Raw EDFs Needed)
 Because the derived 640-D spectral features, 64×64 alpha-band wPLI matrices, ±300 µV screened features, MI targets, and `outputs/benchmark/loso_splits.json` are included in this branch, you can retrain every model from scratch directly:
 ```bash
-python rerun_tabular.py --permutations
-python rerun_gcn.py
+python rerun_tabular.py --analysis primary --permutations
+python rerun_tabular.py --analysis rungroup
+python rerun_tabular.py --analysis screened
+python rerun_gcn.py --analysis primary
+python rerun_gcn.py --analysis rungroup
+python rerun_gcn.py --analysis screened
 python rerun_graph_ablations.py
 python rerun_refit_permutations_exact.py
 python class_a_permutations.py
