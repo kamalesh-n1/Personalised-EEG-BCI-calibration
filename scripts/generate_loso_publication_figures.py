@@ -33,15 +33,15 @@ plt.rcParams['ps.fonttype'] = 42
 OUTPUT_DIRS = [
     'figures',
     'manuscript/figures',
-    r'C:\Users\Admin\OneDrive\Desktop\results_cni\figures',
-    r'C:\Users\Admin\OneDrive\Desktop\results_cni\images'
+    r'outputs/figures',
+    r'outputs/images'
 ]
 
 for d in OUTPUT_DIRS:
     os.makedirs(d, exist_ok=True)
 
 # Load data
-PRED_PATH = r'C:\Users\Admin\OneDrive\Desktop\results_cni\ensemble_benchmark_beating_predictions.csv'
+PRED_PATH = r'outputs/ensemble_benchmark_beating_predictions.csv'
 TARGET_PATH = 'outputs/research/refined_target_audit/task_coherent_targets.csv'
 
 df_preds = pd.read_csv(PRED_PATH)

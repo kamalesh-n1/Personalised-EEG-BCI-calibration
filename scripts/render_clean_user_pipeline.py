@@ -312,9 +312,9 @@ p_root = 'system_pipeline.png'
 plt.savefig(p_root, bbox_inches='tight', dpi=300, facecolor='white')
 plt.close()
 
-d1 = r'C:\Users\Admin\OneDrive\Desktop\pdf_figures\system_pipeline.png'
-d2 = r'C:\Users\Admin\Desktop\pdf_figures\system_pipeline.png'
-d3 = r'C:\Users\Admin\Desktop\publications\figures\system_pipeline.png'
+d1 = r'outputs/system_pipeline.png'
+d2 = r'outputs/system_pipeline.png'
+d3 = r'outputs/system_pipeline.png'
 
 shutil.copy(p_root, d1)
 shutil.copy(p_root, d2)

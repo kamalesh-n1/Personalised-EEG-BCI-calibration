@@ -7,7 +7,7 @@ Compares:
 
 Outputs:
 - CSV: reports/model1_vs_model2_subject_comparison.csv
-- Excel: C:\\Users\\Admin\\Desktop\\Model1_vs_Model2_Head_to_Head_Comparison.xlsx
+- Excel: outputs/Model1_vs_Model2_Head_to_Head_Comparison.xlsx
 - 300 DPI Figure: reports/model1_vs_model2_head_to_head.png
 """
 
@@ -68,8 +68,8 @@ def main():
     print(f"Saved Head-to-Head Subject Comparison to {csv_out}")
 
     # 2. Save Excel to Desktop results_cni folder
-    desktop1 = r'C:\Users\Admin\Desktop\results_cni'
-    desktop2 = r'C:\Users\Admin\OneDrive\Desktop\results_cni'
+    desktop1 = r'outputs'
+    desktop2 = r'outputs'
     os.makedirs(desktop1, exist_ok=True)
     os.makedirs(desktop2, exist_ok=True)
     shutil.copy(csv_out, os.path.join(desktop1, 'model1_vs_model2_subject_comparison.csv'))

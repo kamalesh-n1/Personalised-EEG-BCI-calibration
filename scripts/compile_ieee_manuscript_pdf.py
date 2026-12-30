@@ -17,8 +17,8 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Image, Table, TableStyle, HRFlowable, KeepTogether, PageBreak
 from reportlab.pdfgen import canvas
 
-desktop_dir = 'C:\\Users\\Admin\\OneDrive\\Desktop'
-alt_desktop = 'C:\\Users\\Admin\\Desktop'
+desktop_dir = 'outputs'
+alt_desktop = 'outputs'
 pdf_name = 'Predicting_MI_BCI_Performance_IEEE.pdf'
 
 pdf_path1 = os.path.join(desktop_dir, pdf_name)

@@ -125,7 +125,7 @@ all_in_one = f"""{main_body}
 """
 
 out_path1 = "manuscript/Personalised_EEG_BCI_Manuscript_ALL_IN_ONE.tex"
-out_path2 = "C:/Users/Admin/OneDrive/Desktop/results_cni/Personalised_EEG_BCI_Manuscript_ALL_IN_ONE.tex"
+out_path2 = "outputs"
 
 with open(out_path1, "w", encoding="utf-8") as f:
     f.write(all_in_one)

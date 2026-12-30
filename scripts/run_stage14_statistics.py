@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     # Save to both local Desktop and OneDrive Desktop results_cni
     import os
     import shutil
-    for d in [r"C:\Users\Admin\Desktop\results_cni", r"C:\Users\Admin\OneDrive\Desktop\results_cni"]:
+    for d in ["outputs", "outputs"]:
         try:
             os.makedirs(d, exist_ok=True)
             for f in ["master_statistical_table.csv", "bland_altman_plot.png", "gcn_scatter_plot.png", "residual_diagnostics.png"]:

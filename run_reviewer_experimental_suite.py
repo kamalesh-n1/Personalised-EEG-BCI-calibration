@@ -33,7 +33,7 @@ from sklearn.ensemble import RandomForestRegressor
 # Output paths
 OUT_DIR = Path("outputs/reviewer_verification_suite")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-DESKTOP_DIR = Path(r"C:\Users\Admin\Desktop\results_cni")
+DESKTOP_DIR = Path("outputs")
 DESKTOP_DIR.mkdir(parents=True, exist_ok=True)
 
 print("=" * 80)

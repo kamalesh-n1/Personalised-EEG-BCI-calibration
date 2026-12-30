@@ -2,8 +2,8 @@
 
 Reads all generated audit CSVs, JSONs, and metrics, and produces:
 - reports/Master_EEG_Audit_and_Results_Report.md
-- C:\\Users\\Admin\\Desktop\\results_cni\\Master_EEG_Audit_and_Results_Report.md
-- C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\Master_EEG_Audit_and_Results_Report.md
+- outputs/Master_EEG_Audit_and_Results_Report.md
+- outputs/Master_EEG_Audit_and_Results_Report.md
 """
 
 import os
@@ -235,15 +235,15 @@ def main():
     doc.append("Per explicit project requirements, all deliverables are synchronized across both the local project repository, the Local Desktop, and the OneDrive Desktop:\n")
     doc.append("| Deliverable File | Description | Local Project Path | Local Desktop (`results_cni`) | OneDrive Desktop (`results_cni`) |")
     doc.append("| :--- | :--- | :--- | :--- | :--- |")
-    doc.append("| **`Master_EEG_Audit_and_Results_Report.md`** | Complete Unified Technical Audit Document | `reports/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`Model1_vs_Model2_Head_to_Head_Comparison.xlsx`** | Multi-Tab Excel Workbook (109 subjects + summary) | - | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`model1_vs_model2_subject_comparison.csv`** | Subject-Level Comparison CSV | `reports/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`model1_vs_model2_head_to_head.png`** | 3-Panel 300 DPI Publication Figure | `reports/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`gcn_architecture_loss_ablation.csv`** | 6-Model Systematic Ablation Results | `reports/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`master_statistical_table.csv`** | Full 9-Model Benchmark with Wilcoxon & Bootstrap CIs | `outputs/statistical_analysis/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`bland_altman_plot.png`** | Bland-Altman Agreement Plot | `outputs/statistical_analysis/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`gcn_scatter_plot.png`** | Bootstrap Prediction Interval Scatter Plot | `outputs/statistical_analysis/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
-    doc.append("| **`residual_diagnostics.png`** | 4-Panel Residual Diagnostics Plot | `outputs/statistical_analysis/` | `C:\\Users\\Admin\\Desktop\\results_cni\\` | `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\` |")
+    doc.append("| **`Master_EEG_Audit_and_Results_Report.md`** | Complete Unified Technical Audit Document | `reports/` | `outputs/` | `outputs/` |")
+    doc.append("| **`Model1_vs_Model2_Head_to_Head_Comparison.xlsx`** | Multi-Tab Excel Workbook (109 subjects + summary) | - | `outputs/` | `outputs/` |")
+    doc.append("| **`model1_vs_model2_subject_comparison.csv`** | Subject-Level Comparison CSV | `reports/` | `outputs/` | `outputs/` |")
+    doc.append("| **`model1_vs_model2_head_to_head.png`** | 3-Panel 300 DPI Publication Figure | `reports/` | `outputs/` | `outputs/` |")
+    doc.append("| **`gcn_architecture_loss_ablation.csv`** | 6-Model Systematic Ablation Results | `reports/` | `outputs/` | `outputs/` |")
+    doc.append("| **`master_statistical_table.csv`** | Full 9-Model Benchmark with Wilcoxon & Bootstrap CIs | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |")
+    doc.append("| **`bland_altman_plot.png`** | Bland-Altman Agreement Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |")
+    doc.append("| **`gcn_scatter_plot.png`** | Bootstrap Prediction Interval Scatter Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |")
+    doc.append("| **`residual_diagnostics.png`** | 4-Panel Residual Diagnostics Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |")
     doc.append("\n")
 
     doc.append("---\n")
@@ -258,7 +258,7 @@ def main():
     doc.append("| **Formal Hypothesis Testing** | Paired error comparison against best classical ML model | Paired Wilcoxon signed-rank tests with Holm-Bonferroni correction and Cohen's $d_z$ reported | **PASS** |")
     doc.append("| **Permutation Testing** | Non-random prediction confirmed ($n=1000$) | Empirical permutation test yields $p = 9.99 \\times 10^{-4} < 0.001$ | **PASS** |")
     doc.append("| **Cohort Traceability** | Exact subject alignment across 109 subjects | Every subject mapped identically across raw runs, targets, features, and predictions | **PASS** |")
-    doc.append("| **Dual-Storage Compliance** | All deliverables saved locally and on OneDrive | Synchronized copy verified in both `C:\\Users\\Admin\\Desktop\\results_cni` and `C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni` | **PASS** |\n")
+    doc.append("| **Dual-Storage Compliance** | All deliverables saved locally and on OneDrive | Synchronized copy verified in both `outputs` and `outputs` | **PASS** |\n")
 
     content = "\n".join(doc)
     
@@ -269,8 +269,8 @@ def main():
     print(f"Saved master report to {out_repo}")
 
     # Copy to both Desktop folders
-    desktop_local = r'C:\Users\Admin\Desktop\results_cni'
-    desktop_onedrive = r'C:\Users\Admin\OneDrive\Desktop\results_cni'
+    desktop_local = r'outputs'
+    desktop_onedrive = r'outputs'
     
     for d in [desktop_local, desktop_onedrive]:
         os.makedirs(d, exist_ok=True)

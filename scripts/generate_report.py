@@ -367,8 +367,8 @@ Personalised-EEG-BCI-v2/
 * **Equations List**: Continuous target equation, Welch log-abs PSD transformation, wPLI formula, GCN layerwise convolution, variance-matched loss, linear scale calibration formula, Pearson invariance proof.
 """
 
-desktop_dir = 'C:\\Users\\Admin\\OneDrive\\Desktop'
-alt_desktop = 'C:\\Users\\Admin\\Desktop'
+desktop_dir = 'outputs'
+alt_desktop = 'outputs'
 local_report = 'outputs/reports/Comprehensive_Technical_Report.md'
 
 p1 = os.path.join(desktop_dir, 'Comprehensive_Technical_Report.md')

@@ -34,17 +34,48 @@ pip install -r requirements.txt
 
 ---
 
-## 2. Two Distinct Levels of Reproducibility Verification
+## 2. Reproducibility Verification
 
-### Level A: Artifact-Integrity, Consistency & Claims Verification (Included & Verified)
-The test suite `tests/test_ieee_audit_reproducibility.py` (**17 tests covering 20 checks**) verifies:
-- Frozen ledger integrity (109 primary subjects, 107 `abs_300uV` sensitivity subjects, zero duplicates/NaNs/Infs, identical targets).
-- Feature dimensions (`640-D`, `2,016-D`, `2,656-D`), LOSO fold disjointness, and training-only `StandardScaler` placement in source code.
-- Exact reproduction of `S001` Ridge predictions (`alpha=100` legacy vs `alpha=1000` widened), 5-seed GCN mean (`+0.1019`), bootstrap CIs, paired comparisons, permutation `p=(b+1)/(B+1)`, quartile ordering, Mean Baseline `NA` correlations, all 9 figures, and SHA256 provenance hashes in `PERMITTED_AND_PROHIBITED_CLAIMS.md`.
+### A. Run the Automated Test Suite
+```bash
+pytest tests/ -q
+```
+- `tests/test_ieee_audit_reproducibility.py` (17 tests) verifies frozen ledgers, feature dimensions (`640-D`, `2,016-D`, `2,656-D`), LOSO fold disjointness, training-only `StandardScaler` placement, bootstrap CIs, paired comparisons, permutation `p=(b+1)/(B+1)`, Mean Baseline `NA` correlations, and claims provenance.
+- `tests/test_stage*.py` (40 tests) verify preprocessing, spectral, connectivity, baseline, graph, and statistical modules (tests that require raw-derived `.fif` epochs skip cleanly when `outputs/preprocessed/epochs/` is not present).
 
-**Important:** Passing these 17 artifact-integrity tests verifies output consistency and selected calculations; **it does NOT independently establish that all 109 LOSO folds and 5 GCN seeds can be regenerated from raw EEG EDFs.**
+### B. Retrain All Revision Models & Regenerate Stats/Figures (No Raw EDFs Needed)
+Because the derived 640-D spectral features, 64×64 alpha-band wPLI matrices, ±300 µV screened features, MI targets, and `outputs/benchmark/loso_splits.json` are included in this branch, you can retrain every model from scratch directly:
+```bash
+python rerun_tabular.py --permutations
+python rerun_gcn.py
+python rerun_graph_ablations.py
+python rerun_refit_permutations_exact.py
+python class_a_permutations.py
+python rerun_compute_all_stats_and_figures.py
+```
 
-### Level B: Full End-to-End Experimental Reproduction from Raw EEG (Requires PhysioNet Data)
-Raw PhysioNet EEGMMIDB EDF files (`data/raw/eegmmidb/`) are excluded from redistribution (~2.6 GB). To reproduce from scratch:
+### C. Full End-to-End Reconstruction From Raw PhysioNet EDFs
+Raw PhysioNet EEGMMIDB EDF files (`data/raw/eegmmidb/`, ~2.6 GB) are not redistributed in Git. To reconstruct every intermediate artifact from raw EEG:
 1. Download EEGMMIDB v1.0.0 (`https://physionet.org/content/eegmmidb/1.0.0/`, DOI `10.13026/C28G6P`) into `data/raw/eegmmidb/`.
-2. Run preprocessing, Stage 6 spectral (`scripts/run_stage6_spectral.py`), Stage 7 connectivity (`scripts/run_stage7_connectivity.py`), MI decoding (`scripts/run_corrected_r04_r14_pipeline.py`), GCN 5-seed ablations (`outputs/revision_2026_10/run_task4_ablation.py`), sensitivity audits (`outputs/final_ieee_audit_2026/run_stage2_3_4_artifact_and_wpli_audit.py`, `run_stage5_run_grouped_and_reliability.py`), and `outputs/final_ieee_access_corrections_2026/run_corrections_pipeline.py`.
+2. Run raw resting-state preprocessing and MI target generation across all 109 subjects:
+   ```bash
+   python scripts/run_checkpoint.py
+   ```
+3. Verify resting-state epoch sampling rate & reference (`resting_sfreq_check.csv`):
+   ```bash
+   python check_resting_sfreq.py
+   ```
+4. Extract primary 640-D spectral features and 64×64 wPLI matrices:
+   ```bash
+   python scripts/run_stage6_spectral.py
+   python scripts/run_stage7_connectivity.py
+   ```
+5. Generate ±300 µV screened features:
+   ```bash
+   python make_screened_features.py
+   ```
+6. Recompute raw-EDF Task 2 / Task 4 `ICC(3,1)` and cross-task correlation:
+   ```bash
+   python rerun_icc_from_raw.py
+   ```
+7. Run the model retraining and statistics pipeline in Section 2B above.

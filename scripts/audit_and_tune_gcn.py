@@ -231,7 +231,7 @@ def main():
 
     # Save to both local Desktop and OneDrive Desktop results_cni
     import shutil
-    for d in [r"C:\Users\Admin\Desktop\results_cni", r"C:\Users\Admin\OneDrive\Desktop\results_cni"]:
+    for d in ["outputs", "outputs"]:
         try:
             os.makedirs(d, exist_ok=True)
             shutil.copy(out_csv, os.path.join(d, "gcn_architecture_loss_ablation.csv"))

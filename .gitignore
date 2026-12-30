@@ -1,16 +1,36 @@
 # Raw EEG dataset
 data/raw/
 
-# Preprocessed EEG data
+# Preprocessed EEG data (raw-derived .fif epochs excluded; derived features/targets included for reproducibility)
 data/processed/
 data/preprocessed/
-outputs/
+outputs/preprocessed/
+outputs/connectivity/*
+!outputs/connectivity/stage7_s*/
+!outputs/connectivity/stage7_s*/S*_R0*_alpha_wpli.npy
+outputs/features/*
+!outputs/features/stage6_s*/
+!outputs/features/stage6_s*/S*_R0*_band_powers.csv
+outputs/graph_dataset/
+outputs/checkpoint_runs/
+outputs/explainability/
+outputs/ablation_studies/
+outputs/research/
+outputs/statistical_analysis/
+outputs/reports/
+outputs/features_additive_dev/
+outputs/benchmark/*
+!outputs/benchmark/loso_splits.json
+outputs/*.zip
+outputs/wbs_extracted.txt
 
 # Large generated data & PyG tensors
 *.edf
 *.fif
 *.set
 *.npy
+!outputs/connectivity/stage7_s*/S*_R0*_alpha_wpli.npy
+!outputs/connectivity_screened/**/*.npy
 *.pt
 *.npz
 *.zip

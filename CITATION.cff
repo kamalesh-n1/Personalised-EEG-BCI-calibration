@@ -1,16 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this software or benchmark ledger, please cite it as below."
-title: "Personalised EEG-BCI Calibration via Resting-State Connectivity Prediction"
+message: "If you use this software, derived features, or benchmark ledger, please cite it as below."
+title: "Resting-State EEG Features for Predicting Motor-Imagery BCI Performance: A Subject-Level Benchmark of Spectral, Connectivity, and Graph-Based Models"
 type: software
 authors:
-  - family-names: "Ragav"
-    given-names: "S. Krithik"
   - family-names: "N."
     given-names: "Kamalesh"
   - family-names: "S."
     given-names: "Priyankaa"
-  - family-names: "S"
-    given-names: "Shri Devi"
+  - family-names: "Ragav"
+    given-names: "S. Krithik"
+  - family-names: "Shridevi"
+    given-names: "S."
   - family-names: "Gunasekaran"
     given-names: "Harish"
 repository-code: "https://github.com/kamalesh-n1/Personalised-EEG-BCI-calibration"

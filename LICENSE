@@ -1,0 +1,35 @@
+MIT License
+
+Copyright (c) 2026 Kamalesh N., Priyankaa S., S. Krithik Ragav, S. Shridevi, and Harish Gunasekaran
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Dataset Attribution (Derived Features & Targets):
+The derived spectral features, alpha-band wPLI matrices, and motor-imagery
+target files under `outputs/` are derived from the PhysioNet EEG Motor
+Movement/Imagery Database (EEGMMIDB v1.0.0, doi:10.13026/C28G6P), which is
+distributed under the Open Data Commons Attribution License v1.0 (ODC-By-1.0).
+Original dataset citations:
+- Schalk, G., McFarland, D. J., Hinterberger, T., Birbaumer, N., & Wolpaw, J. R.
+  (2004). BCI2000: a general-purpose brain-computer interface (BCI) system.
+  IEEE Transactions on Biomedical Engineering, 51(6), 1034-1043.
+- Goldberger, A. L., et al. (2000). PhysioBank, PhysioToolkit, and PhysioNet.
+  Circulation, 101(23), e215-e220.

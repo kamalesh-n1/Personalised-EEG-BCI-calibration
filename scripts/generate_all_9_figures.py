@@ -2,7 +2,7 @@
 Generate All 9 Publication Figures for IEEE Transactions / Journal Manuscript
 Strict 109-Subject Leave-One-Subject-Out (LOSO) Benchmark
 
-Directory Target: C:\\Users\\Admin\\OneDrive\\Desktop\\results_cni\\figures_final_publication\\
+Directory Target: outputs/figures_final_publication\\
 
 Figures Generated:
 1. figure1_overall_framework.png: Overall Framework for Resting-State EEG-Based MI Performance Prediction.
@@ -38,15 +38,15 @@ plt.rcParams['figure.titlesize'] = 13
 plt.rcParams['pdf.fonttype'] = 42
 plt.rcParams['ps.fonttype'] = 42
 
-TARGET_DIR = r'C:\Users\Admin\OneDrive\Desktop\results_cni\figures_final_publication'
+TARGET_DIR = r'outputs/figures_final_publication'
 REPO_DIR = r'figures\final_suite'
 os.makedirs(TARGET_DIR, exist_ok=True)
 os.makedirs(REPO_DIR, exist_ok=True)
 
 # Load master files
-PRED_PATH = r'C:\Users\Admin\OneDrive\Desktop\results_cni\ensemble_benchmark_beating_predictions.csv'
+PRED_PATH = r'outputs/ensemble_benchmark_beating_predictions.csv'
 TARGET_PATH = 'outputs/research/refined_target_audit/task_coherent_targets.csv'
-MASTER_TABLE_PATH = r'C:\Users\Admin\OneDrive\Desktop\results_cni\model_comparison_master_table.csv'
+MASTER_TABLE_PATH = r'outputs/model_comparison_master_table.csv'
 TOPOLOGY_PATH = 'outputs/research/final_predictive_validity/topology_ablation.csv'
 IDENTITY_PATH = 'outputs/research/final_predictive_validity/subject_identity_negative_control.csv'
 

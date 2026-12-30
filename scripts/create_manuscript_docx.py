@@ -492,7 +492,7 @@ def build_docx():
 
     # Save documents
     dest_path1 = "manuscript/Personalised_EEG_BCI_Manuscript.docx"
-    dest_path2 = "C:/Users/Admin/Desktop/results_cni/Personalised_EEG_BCI_Manuscript.docx"
+    dest_path2 = "outputs"
 
     doc.save(dest_path1)
     print(f"Saved: {dest_path1}")

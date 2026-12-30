@@ -1,0 +1,2 @@
+subject_id,balanced_accuracy,accuracy,macro_f1,kappa
+S026,0.4613095238095238,0.4666666666666667,0.46,-0.07784431137724557

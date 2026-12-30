@@ -33,7 +33,7 @@ FEAT_DIR = REPO_ROOT / "outputs" / "features"
 CONN_DIR = REPO_ROOT / "outputs" / "connectivity"
 GT_PATH = REPO_ROOT / "outputs" / "research" / "corrected_r04_r14_gcn" / "mi_ground_truth.csv"
 OUT_DIR = REPO_ROOT / "outputs" / "research" / "enhanced_composite_gcn"
-DESKTOP_DIR = Path(r"C:\Users\Admin\OneDrive\Desktop\results_cni")
+DESKTOP_DIR = Path("outputs")
 
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 DESKTOP_DIR.mkdir(parents=True, exist_ok=True)
