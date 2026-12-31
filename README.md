@@ -1,7 +1,7 @@
 # Personalised EEG BCI Calibration via Resting-State Connectivity Prediction
 
 **Revision Reruns Branch:** `audit/ieee-access-reruns-2026`  
-**Initial Analysis Branch:** `main` (commit `12b3dc3`, README updated at `637da4b`)  
+**Initial Analysis Branch:** `main` (commit `12b3dc3`, README updated at `13a80a1`)  
 **Dataset:** PhysioNet EEG Motor Movement/Imagery Database (EEGMMIDB v1.0.0, *N* = 109 subjects, 64 channels, [doi:10.13026/C28G6P](https://doi.org/10.13026/C28G6P))  
 **Evaluation Protocol:** Subject-Held-Out Leave-One-Subject-Out (LOSO) Retrospective Exploratory Benchmark  
 **License:** Code under [MIT License](LICENSE); derived features/targets under PhysioNet ODC-By-1.0 attribution.
