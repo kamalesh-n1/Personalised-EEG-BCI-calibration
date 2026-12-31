@@ -101,7 +101,7 @@ Ranking of components by relative $R^2$ degradation when removed ($\Delta R^2$):
 * **Status**: **FULLY APPROVED & READY FOR SUBMISSION**.
 * **Target Journals**: IEEE Transactions on Neural Systems and Rehabilitation Engineering (TNSRE), Journal of Neural Engineering (JNE), or IEEE EMBC Conference.
 * **Deliverables Generated**:
-  - **LaTeX Table**: [reports/ablation_studies/ablation_table.tex](file:///c:/Kamalesh/College/Internships/New%20folder/CNI%20Intern%20Agent%20Run/Personalised-EEG-BCI-v2/reports/ablation_studies/ablation_table.tex)
-  - **300 DPI Publication Figure**: [reports/ablation_studies/ablation_multipanel_figure.png](file:///c:/Kamalesh/College/Internships/New%20folder/CNI%20Intern%20Agent%20Run/Personalised-EEG-BCI-v2/reports/ablation_studies/ablation_multipanel_figure.png)
-  - **CSV Results Ledger**: [outputs/ablation_studies/ablation_results.csv](file:///c:/Kamalesh/College/Internships/New%20folder/CNI%20Intern%20Agent%20Run/Personalised-EEG-BCI-v2/outputs/ablation_studies/ablation_results.csv)
-  - **Validation JSON Report**: [outputs/ablation_studies/validation_report.json](file:///c:/Kamalesh/College/Internships/New%20folder/CNI%20Intern%20Agent%20Run/Personalised-EEG-BCI-v2/outputs/ablation_studies/validation_report.json)
+  - **LaTeX Table**: [reports/ablation_studies/ablation_table.tex](../../reports/ablation_studies/ablation_table.tex)
+  - **300 DPI Publication Figure**: [reports/ablation_studies/ablation_multipanel_figure.png](../../reports/ablation_studies/ablation_multipanel_figure.png)
+  - **CSV Results Ledger**: [outputs/ablation_studies/ablation_results.csv](../../outputs/ablation_studies/ablation_results.csv)
+  - **Validation JSON Report**: [outputs/ablation_studies/validation_report.json](../../outputs/ablation_studies/validation_report.json)

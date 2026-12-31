@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, derived features, or benchmark ledger, please cite it as below."
+title: "Resting-State EEG Features for Predicting Motor-Imagery BCI Performance: A Subject-Level Benchmark of Spectral, Connectivity, and Graph-Based Models"
+type: software
+authors:
+  - family-names: "N."
+    given-names: "Kamalesh"
+  - family-names: "S."
+    given-names: "Priyankaa"
+  - family-names: "Ragav"
+    given-names: "S. Krithik"
+  - family-names: "Shridevi"
+    given-names: "S."
+  - family-names: "Gunasekaran"
+    given-names: "Harish"
+repository-code: "https://github.com/kamalesh-n1/Personalised-EEG-BCI-calibration"
+license: MIT
+keywords:
+  - EEG
+  - brain-computer interface
+  - motor imagery
+  - resting-state EEG
+  - functional connectivity
+  - wPLI
+  - graph convolutional networks

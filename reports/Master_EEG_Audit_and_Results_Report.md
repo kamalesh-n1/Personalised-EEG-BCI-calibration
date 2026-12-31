@@ -285,15 +285,15 @@ Per explicit project requirements, all deliverables are synchronized across both
 
 | Deliverable File | Description | Local Project Path | Local Desktop (`results_cni`) | OneDrive Desktop (`results_cni`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **`Master_EEG_Audit_and_Results_Report.md`** | Complete Unified Technical Audit Document | `reports/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`Model1_vs_Model2_Head_to_Head_Comparison.xlsx`** | Multi-Tab Excel Workbook (109 subjects + summary) | - | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`model1_vs_model2_subject_comparison.csv`** | Subject-Level Comparison CSV | `reports/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`model1_vs_model2_head_to_head.png`** | 3-Panel 300 DPI Publication Figure | `reports/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`gcn_architecture_loss_ablation.csv`** | 6-Model Systematic Ablation Results | `reports/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`master_statistical_table.csv`** | Full 9-Model Benchmark with Wilcoxon & Bootstrap CIs | `outputs/statistical_analysis/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`bland_altman_plot.png`** | Bland-Altman Agreement Plot | `outputs/statistical_analysis/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`gcn_scatter_plot.png`** | Bootstrap Prediction Interval Scatter Plot | `outputs/statistical_analysis/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
-| **`residual_diagnostics.png`** | 4-Panel Residual Diagnostics Plot | `outputs/statistical_analysis/` | `C:\Users\Admin\Desktop\results_cni\` | `C:\Users\Admin\OneDrive\Desktop\results_cni\` |
+| **`Master_EEG_Audit_and_Results_Report.md`** | Complete Unified Technical Audit Document | `reports/` | `outputs/` | `outputs/` |
+| **`Model1_vs_Model2_Head_to_Head_Comparison.xlsx`** | Multi-Tab Excel Workbook (109 subjects + summary) | - | `outputs/` | `outputs/` |
+| **`model1_vs_model2_subject_comparison.csv`** | Subject-Level Comparison CSV | `reports/` | `outputs/` | `outputs/` |
+| **`model1_vs_model2_head_to_head.png`** | 3-Panel 300 DPI Publication Figure | `reports/` | `outputs/` | `outputs/` |
+| **`gcn_architecture_loss_ablation.csv`** | 6-Model Systematic Ablation Results | `reports/` | `outputs/` | `outputs/` |
+| **`master_statistical_table.csv`** | Full 9-Model Benchmark with Wilcoxon & Bootstrap CIs | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |
+| **`bland_altman_plot.png`** | Bland-Altman Agreement Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |
+| **`gcn_scatter_plot.png`** | Bootstrap Prediction Interval Scatter Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |
+| **`residual_diagnostics.png`** | 4-Panel Residual Diagnostics Plot | `outputs/statistical_analysis/` | `outputs/` | `outputs/` |
 
 
 ---
@@ -308,4 +308,4 @@ Per explicit project requirements, all deliverables are synchronized across both
 | **Formal Hypothesis Testing** | Paired error comparison against best classical ML model | Paired Wilcoxon signed-rank tests with Holm-Bonferroni correction and Cohen's $d_z$ reported | **PASS** |
 | **Permutation Testing** | Non-random prediction confirmed ($n=1000$) | Empirical permutation test yields $p = 9.99 \times 10^{-4} < 0.001$ | **PASS** |
 | **Cohort Traceability** | Exact subject alignment across 109 subjects | Every subject mapped identically across raw runs, targets, features, and predictions | **PASS** |
-| **Dual-Storage Compliance** | All deliverables saved locally and on OneDrive | Synchronized copy verified in both `C:\Users\Admin\Desktop\results_cni` and `C:\Users\Admin\OneDrive\Desktop\results_cni` | **PASS** |
+| **Dual-Storage Compliance** | All deliverables saved locally and on OneDrive | Synchronized copy verified in both `outputs/` and `outputs/` | **PASS** |
